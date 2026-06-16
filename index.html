@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>生日 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: "Quicksand", sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7, #a18cd1);
+  background-size: 300% 300%;
+  animation: bgMove 10s ease infinite;
+  color: #333;
+}
+
+@keyframes bgMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* 頁面 */
+.screen {
+  display: none;
+  min-height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+}
+
+/* 卡片 */
+.card {
+  background: rgba(255,255,255,0.88);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 320px;
+  margin: 15px;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from {transform: scale(0.7); opacity: 0;}
+  to {transform: scale(1); opacity: 1;}
+}
+
+/* 按鈕 */
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  color: white;
+  font-weight: bold;
+}
+
+/* 卡片容器 */
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 氣球 */
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 25px;
+  height: 35px;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+/* 最後禮物 */
+.gift {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  animation: pop 1s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 第一頁 -->
+<div id="page1" class="screen active">
+  <div class="card">
+    <h1>🎂 范成語生日快樂！</h1>
+    <p>裡面大部分都是屁話</p>
+    <button onclick="start()">喵喵喵</button>
+  </div>
+</div>
+
+<!-- 第二頁：卡片頁 -->
+<div id="page2" class="screen">
+  <div class="card-container">
+
+    <div class="card">💌 卡片 1<br>謝謝妳一直都在，生日快樂！</div>
+    <div class="card">💌 卡片 2<br>希望妳每天都開心</div>
+    <div class="card">💌 卡片 3<br>妳人很好！！生日快樂！！</div>
+    <div class="card">💌 卡片 4<br>生日快樂🎉</div>
+    <div class="card">💌 卡片 5<br>生日快樂！！！</div>
+
+    <button onclick="toGift()">喵喵喵</button>
+
+  </div>
+</div>
+
+<!-- 第三頁 -->
+<div id="page3" class="screen">
+  <div class="gift">
+    <h2>🎁 喵喵喵</h2>
+    <p>希望你未來的每一天都閃閃發光 ✨</p>
+    <p>希望你未來的每一天不要再生氣 😡</p>
+    <p style="margin-top:15px;">— 被妳欺負的人</p>
+  </div>
+</div>
+
+<script>
+
+function start() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+
+  createBalloons();
+}
+
+function toGift() {
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+}
+
+/* 氣球 */
+function createBalloons() {
+  for (let i = 0; i < 25; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.background = randomColor();
+    b.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(b);
+  }
+}
+
+function randomColor() {
+  const colors = ["#ff6b6b", "#feca57", "#48dbfb", "#1dd1a1", "#a29bfe", "#ff9ff3"];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+</script>
+
+</body>
+</html>
